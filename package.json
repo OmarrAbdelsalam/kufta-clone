@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource/alexandria": "^5.3.1",
     "@fontsource/cairo": "^5.3.1",
     "next": "15.5.29",
     "react": "19.1.0",

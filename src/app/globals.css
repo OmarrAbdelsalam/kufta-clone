@@ -60,3 +60,11 @@ button {
 .anim-drawer { animation: slide-in-left 0.25s ease-out; }
 .anim-up { animation: slide-up 0.25s ease-out; }
 .anim-fade { animation: fade-in 0.2s ease-out; }
+
+/* Buffalo Burger template */
+.bb, .bb button, .bb input {
+  font-family: "Alexandria", system-ui, sans-serif;
+}
+@media (min-width: 1024px) {
+  .bb-sheet { animation: fade-in 0.2s ease-out; }
+}

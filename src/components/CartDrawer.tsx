@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { formatPrice, getById, promo, store, upsellIds } from "@/data/menu";
-import { linePrice, useStore } from "@/lib/store";
+import { useStore } from "@/lib/store";
 import { Img } from "./Shell";
 import { OrderInfoRow, ProductRail, QtyStepper } from "./ui";
 import { IconArrowLeft, IconArrowRight, IconBag, IconChevronDown, IconChevronUp, IconClose, IconPencil, IconTag, IconTrash } from "./icons";
@@ -43,7 +43,7 @@ export function DrawerHeader({ title, count, onClose }: { title: string; count?:
 
 export default function CartDrawer() {
   const router = useRouter();
-  const { cartOpen, setCartOpen, cart, count, subtotal, setQty, order, setOptionsOpen, promoApplied, setPromoApplied } = useStore();
+  const { cartOpen, setCartOpen, cart, count, subtotal, setQty, order, setOptionsOpen, promoApplied, setPromoApplied, linePrice } = useStore();
   const [promoOpen, setPromoOpen] = useState(false);
   const [code, setCode] = useState("");
   const [promoMsg, setPromoMsg] = useState<string | null>(null);

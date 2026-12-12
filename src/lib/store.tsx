@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { allBranches, getById, store } from "@/data/menu";
 
 export type CartLine = {
   key: string;
@@ -9,7 +8,18 @@ export type CartLine = {
   qty: number;
   choices?: string[];
   extra?: number;
+  /** Fixed unit price for lines built from options (sizes, crusts, extras). */
+  unit?: number;
+  /** Human-readable option labels shown under the line in the cart. */
+  options?: string[];
   note?: string;
+};
+
+/** What each template plugs into the shared cart/order logic. */
+export type StoreConfig = {
+  storageKey: string;
+  basePrice: (productId: string) => number;
+  branchName?: (branchId: number) => string | undefined;
 };
 
 export type OrderOption = { method: "delivery" | "pickup"; branchId?: number; address?: string } | null;
@@ -20,7 +30,13 @@ type Ctx = {
   cart: CartLine[];
   count: number;
   subtotal: number;
-  addItem: (productId: string, qty?: number, opts?: { choices?: string[]; extra?: number; note?: string }) => void;
+  addItem: (
+    productId: string,
+    qty?: number,
+    opts?: { choices?: string[]; extra?: number; unit?: number; options?: string[]; note?: string },
+  ) => void;
+  linePrice: (l: CartLine) => number;
+  clearCart: () => void;
   setQty: (key: string, qty: number) => void;
   qtyOf: (productId: string) => number;
   keyOf: (productId: string) => string | undefined;
@@ -44,9 +60,12 @@ type Ctx = {
 
 const StoreCtx = createContext<Ctx | null>(null);
 
-const priceOf = (l: CartLine) => ((getById(l.productId)?.price ?? 0) + (l.extra ?? 0)) * l.qty;
-
-export function StoreProvider({ children }: { children: React.ReactNode }) {
+export function StoreProvider({ config, children }: { config: StoreConfig; children: React.ReactNode }) {
+  const { storageKey, basePrice, branchName } = config;
+  const priceOf = useCallback(
+    (l: CartLine) => (l.unit ?? basePrice(l.productId) + (l.extra ?? 0)) * l.qty,
+    [basePrice],
+  );
   const [cart, setCart] = useState<CartLine[]>([]);
   const [order, setOrderState] = useState<OrderOption>(null);
   const [cartOpen, setCartOpen] = useState(false);
@@ -59,25 +78,26 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const c = localStorage.getItem("kufta-cart");
-      const o = localStorage.getItem("kufta-order");
+      const c = localStorage.getItem(`${storageKey}-cart`);
+      const o = localStorage.getItem(`${storageKey}-order`);
       if (c) setCart(JSON.parse(c));
       if (o) setOrderState(JSON.parse(o));
     } catch {}
     setHydrated(true);
-  }, []);
+  }, [storageKey]);
 
   useEffect(() => {
-    if (hydrated) localStorage.setItem("kufta-cart", JSON.stringify(cart));
-  }, [cart, hydrated]);
+    if (hydrated) localStorage.setItem(`${storageKey}-cart`, JSON.stringify(cart));
+  }, [cart, hydrated, storageKey]);
 
   useEffect(() => {
-    if (hydrated) localStorage.setItem("kufta-order", JSON.stringify(order));
-  }, [order, hydrated]);
+    if (hydrated) localStorage.setItem(`${storageKey}-order`, JSON.stringify(order));
+  }, [order, hydrated, storageKey]);
 
   const addItem: Ctx["addItem"] = useCallback((productId, qty = 1, opts) => {
     setCart((prev) => {
-      const key = opts?.choices?.length ? `${productId}#${opts.choices.join("|")}` : productId;
+      const parts = [...(opts?.choices ?? []), ...(opts?.options ?? [])];
+      const key = parts.length ? `${productId}#${parts.join("|")}` : productId;
       const found = prev.find((l) => l.key === key);
       if (found) return prev.map((l) => (l.key === key ? { ...l, qty: l.qty + qty, note: opts?.note ?? l.note } : l));
       return [...prev, { key, productId, qty, ...opts }];
@@ -100,17 +120,21 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const orderLabel = useMemo(() => {
     if (!order) return null;
     if (order.method === "pickup") {
-      const b = allBranches.find((x) => x.id === order.branchId);
-      return `استلام · ${b?.name ?? ""}`;
+      const name = order.branchId != null ? branchName?.(order.branchId) : undefined;
+      return `استلام · ${name ?? ""}`;
     }
     return `توصيل · ${order.address ?? "موقعك"}`;
-  }, [order]);
+  }, [order, branchName]);
+
+  const clearCart = useCallback(() => setCart([]), []);
 
   const value: Ctx = {
     cart,
     count,
     subtotal,
     addItem,
+    linePrice: priceOf,
+    clearCart,
     setQty,
     qtyOf,
     keyOf,
@@ -140,6 +164,3 @@ export function useStore() {
   if (!c) throw new Error("useStore outside provider");
   return c;
 }
-
-export const serviceFee = store.serviceFee;
-export const linePrice = priceOf;
