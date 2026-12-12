@@ -43,7 +43,7 @@ function DeliveryPill({ compact }: { compact?: boolean }) {
     <button
       type="button"
       onClick={() => setOptionsOpen(true)}
-      className="flex h-[66px] w-[140px] flex-col items-start justify-center gap-1 rounded-lg border border-[#dcdcdc] bg-white px-4 text-right"
+      className={`flex h-[66px] ${compact ? "w-[130px]" : "w-[140px]"} flex-col items-start justify-center gap-1 rounded-lg border border-[#dcdcdc] bg-white px-4 text-right`}
     >
       <span className="flex items-center gap-2 text-[12px] text-[#222]">
         {title}
@@ -97,7 +97,7 @@ function Header() {
         </div>
       </div>
       {/* mobile */}
-      <div className="flex h-[82px] items-center justify-between px-[30px] lg:hidden">
+      <div className="flex h-[82px] items-center justify-between px-[15px] lg:hidden">
         <Link href="/buffalo/" aria-label="Buffalo Burger">
           <BImg src="/buffalo/icon.png" alt="" eager className="h-[52px] w-[56px] object-contain" />
         </Link>

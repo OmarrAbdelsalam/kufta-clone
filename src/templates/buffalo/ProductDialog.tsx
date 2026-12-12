@@ -193,7 +193,7 @@ export default function ProductDialog({ item, onClose }: { item: BBItem; onClose
         {/* image + qty + total (right column on desktop) */}
         <div className="shrink-0 bg-[#f7f7f7] pb-4 lg:pb-0 px-[14px] pt-[14px] lg:w-[327px] lg:px-[23px] lg:pt-[23px]">
           <div className="overflow-hidden rounded-lg border border-[#e2e2e2] bg-white">
-            <div className="overflow-hidden"><BImg src={item.image} alt={item.name} eager className="mx-auto aspect-square w-full max-w-[420px] scale-[1.12] object-cover lg:max-w-none" /></div>
+            <div className="overflow-hidden"><BImg src={item.image} alt={item.name} eager className="mx-auto aspect-[534/396] w-full max-w-[420px] object-cover lg:aspect-square lg:max-w-none lg:scale-[1.12]" /></div>
             <div className="flex h-[65px] items-center justify-between border-t border-[#e2e2e2] px-3.5">
               <span className="text-[18px] text-[#111]">الكمية</span>
               <Qty qty={qty} setQty={setQty} />

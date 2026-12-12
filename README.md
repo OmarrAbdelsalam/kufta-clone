@@ -1,4 +1,16 @@
-# Kufta online ordering — front-end clone
+# Restaurant ordering templates — front-end clones
+
+Three storefront templates in one Next.js app. They share the same cart and order logic (`src/lib/store.tsx`, configured per template) and each has its own UI copied from a real ordering site:
+
+| Template | Path | Based on |
+| --- | --- | --- |
+| Kufta / علي قديمو | `/` | online.kufta.com |
+| Buffalo Burger | `/buffalo/` | buffaloburger.com |
+| Papa John's Egypt | `/papajohns/` | papajohnsegypt.com |
+
+`/templates/` lists all three. Template code lives in `src/templates/<name>/`.
+
+## Kufta template
 
 A front-end-only copy of the Kufta / علي قديمو online ordering storefront, built with **Next.js (App Router)** and **Tailwind CSS v4**, Arabic RTL, fully responsive.
 

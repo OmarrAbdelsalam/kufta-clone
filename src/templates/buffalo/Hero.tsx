@@ -96,7 +96,7 @@ export default function Hero() {
     <section className="pt-10 lg:pt-10">
       <div className="text-center">
         <Pill className="h-[62px] px-[17px] text-[17px] lg:h-[60px] lg:text-[18px]">الطعم الأصلي</Pill>
-        <h2 className="mt-5 mb-10 text-[34px] leading-tight font-extrabold lg:mt-3 lg:mb-8 lg:text-[64px]">نفسك في أكتر؟</h2>
+        <h2 className="mt-5 mb-10 text-[29px] leading-tight font-extrabold lg:mt-3 lg:mb-8 lg:text-[64px]">نفسك في أكتر؟</h2>
       </div>
       <Carousel />
     </section>

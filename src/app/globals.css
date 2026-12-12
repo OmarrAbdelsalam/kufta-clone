@@ -68,3 +68,8 @@ button {
 @media (min-width: 1024px) {
   .bb-sheet { animation: fade-in 0.2s ease-out; }
 }
+
+/* Papa John's template: system Arabic sans for headings/links, serif for text and prices (as on the original) */
+.pj, .pj button, .pj input { font-family: Tahoma, "Segoe UI", Arial, sans-serif; }
+.pj .pj-sans { font-family: "Segoe UI", Tahoma, Arial, "Noto Sans Arabic", sans-serif; }
+.pj .pj-serif { font-family: "Times New Roman", Times, "Noto Naskh Arabic", serif; }

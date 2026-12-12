@@ -12,14 +12,14 @@ export function StoreBadges({ vertical }: { vertical?: boolean }) {
         <GooglePlayBadge />
         <span className="leading-none">
           <span className="block text-[8px] uppercase">Get it on</span>
-          <span className="block text-[16px] font-semibold">Google Play</span>
+          <span className="block text-[15px] font-semibold whitespace-nowrap">Google Play</span>
         </span>
       </span>
       <span className={badge}>
         <AppleLogo />
         <span className="leading-none">
           <span className="block text-[8px]">Download on the</span>
-          <span className="block text-[17px] font-semibold">App Store</span>
+          <span className="block text-[17px] font-semibold whitespace-nowrap">App Store</span>
         </span>
       </span>
     </div>

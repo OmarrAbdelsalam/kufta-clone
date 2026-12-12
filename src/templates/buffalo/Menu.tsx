@@ -133,7 +133,7 @@ export default function BuffaloMenu({ initialSlug }: { initialSlug?: string }) {
         {categories.map((c) => (
           <div key={c.id} id={c.id} className="scroll-mt-40 pt-6">
             <div className="text-center">
-              <span className="inline-flex h-[64px] items-center rounded-lg bg-[#111] px-4 text-[24px] font-bold text-white lg:text-[26px]">{c.name}</span>
+              <span className="inline-flex h-[64px] items-center rounded-lg bg-[#111] px-4 text-[22px] font-bold text-white lg:text-[26px]">{c.name}</span>
             </div>
             <div className="mt-6 grid grid-cols-2 gap-[18px] lg:grid-cols-3 lg:gap-6">
               {byCat(c.id).map((it) => (

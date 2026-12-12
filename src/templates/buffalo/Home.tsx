@@ -25,7 +25,7 @@ function Perk({ title, value, caption }: { title: string; value: string; caption
 function Loyalty() {
   return (
     <section className="mx-auto mt-10 max-w-[1265px] px-[30px] lg:px-0">
-      <div className="rounded-3xl bg-[#ffd9c7] px-[18px] py-10 lg:flex lg:flex-row-reverse lg:items-center lg:justify-between lg:px-24 lg:py-16">
+      <div className="flex flex-col rounded-3xl bg-[#ffd9c7] px-[18px] py-10 lg:flex-row lg:items-center lg:justify-between lg:px-24 lg:py-16">
         <div className="no-scrollbar -mx-[18px] flex gap-4 overflow-x-auto px-[18px] lg:order-1 lg:mx-0 lg:gap-8 lg:px-0">
           <Perk title="أنشئ حسابًا" value="١٬٠٠٠ نقطة" caption="مكافأتك الترحيبية" />
           <Perk title="ادعُ صديقًا" value="٥٠٠ نقطة" caption="عن كل صديق ينضم" />
@@ -53,7 +53,7 @@ function AppBlock() {
       <div className="flex flex-col items-center rounded-3xl bg-[#ececec] px-6 py-10 text-center lg:flex-row lg:justify-between lg:px-24 lg:py-14 lg:text-right">
         <div className="flex flex-col items-center lg:items-start">
           <span className="rounded-md bg-[#ff6200] px-5 py-5 text-[18px] font-bold text-white">جرّب</span>
-          <span className="mt-4 rounded-lg bg-white px-5 py-2 text-[40px] font-extrabold lg:text-[48px]">الطعم الأصلي</span>
+          <span className="mt-4 rounded-lg bg-white px-5 py-2 text-[36px] font-extrabold lg:text-[48px]">الطعم الأصلي</span>
           <p className="mt-6 max-w-[420px] text-[16px] leading-8 text-[#222]">حمّل التطبيق للحصول على أفضل العروض واقتراحات طعام مخصصة ونقاط ولاء تستحق الاهتمام.</p>
         </div>
         <div className="mt-8 rounded-2xl bg-[#222] p-3 lg:mt-0">
